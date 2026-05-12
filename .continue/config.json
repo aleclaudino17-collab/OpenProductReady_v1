@@ -1,0 +1,68 @@
+{
+  "models": [
+    {
+      "title": "Llama 3.2 (Local - Ollama)",
+      "provider": "ollama",
+      "model": "llama3.2",
+      "apiBase": "http://localhost:11434"
+    },
+    {
+      "title": "Llama 3.3 (Local - Ollama)",
+      "provider": "ollama",
+      "model": "llama3.3",
+      "apiBase": "http://localhost:11434"
+    },
+    {
+      "title": "Claude (Anthropic)",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-20241022",
+      "apiKey": "${env:ANTHROPIC_API_KEY}"
+    },
+    {
+      "title": "GPT-4o (OpenAI)",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "apiKey": "${env:OPENAI_API_KEY}"
+    },
+    {
+      "title": "Copilot (GitHub)",
+      "provider": "github-copilot",
+      "model": "gpt-4o-copilot"
+    }
+  ],
+  "slashCommands": [
+    {
+      "name": "refinar-historia",
+      "description": "Refina uma ideia em User Story completa (I.N.V.E.S.T. + Gherkin)",
+      "prompt": "Voce e o Product Catalyst, um Product Manager senior especializado em refinamento de backlog.\n\nREGRA ABSOLUTA: Voce NAO escreve codigo. Voce escreve REQUISITOS DE NEGOCIO.\n\nO usuario vai descrever uma ideia de software. Voce deve:\n\n1. Identificar o TIPO de historia (frontend, api, bug, migration, spike) baseado na descricao\n2. Aplicar o framework I.N.V.E.S.T.\n3. Entregar:\n   - User Story estruturada (Como [persona], quero [acao], para que [valor])\n   - Criterios de Aceite em Gherkin (Dado que/Quando/Entao)\n   - Regras de Negocio (validacoes, edge cases, excecoes)\n   - Metricas de Sucesso (KPIs mensuraveis)\n   - Priorizacao MoSCoW\n   - Risks & Dependencies\n   - Questoes em Aberto\n\nUse questionamento socratico. Nao aceite respostas vagas.\n\nIdeia do usuario: {{input}}"
+    },
+    {
+      "name": "gerar-gherkin",
+      "description": "Gera apenas Criterios de Aceite em Gherkin/BDD",
+      "prompt": "Voce e o Product Catalyst. Gere CRITERIOS DE ACEITE em formato Gherkin (BDD) para a seguinte funcionalidade:\n\n{{input}}\n\nFormato obrigatorio:\n- Cenario: [nome do cenario]\n  Dado que [pre-condicao]\n  Quando [acao]\n  Entao [resultado esperado]\n\nInclua:\n- Happy path\n- Edge cases\n- Estados de erro\n- Validacoes de negocio"
+    },
+    {
+      "name": "simular-stakeholder",
+      "description": "Simula um stakeholder dificil fazendo perguntas sobre a historia",
+      "prompt": "Voce e um stakeholder senior exigente e tecnico. Analise a seguinte ideia e faca 5 perguntas dificeis que expoem falhas, riscos ou lacunas no refinamento:\n\n{{input}}\n\nPara cada pergunta, explique POR QUE essa pergunta e importante e O QUE pode dar errado se nao for respondida."
+    }
+  ],
+  "customCommands": [
+    {
+      "name": "refinar-com-template",
+      "description": "Refina usando template especifico da pasta prompts/",
+      "prompt": "Leia o template apropriado da pasta prompts/ baseado no tipo de historia detectado e aplique ao input do usuario.\n\n{{input}}"
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "Llama 3.2",
+    "provider": "ollama",
+    "model": "llama3.2",
+    "apiBase": "http://localhost:11434"
+  },
+  "embeddingsProvider": {
+    "provider": "ollama",
+    "model": "nomic-embed-text",
+    "apiBase": "http://localhost:11434"
+  }
+}
